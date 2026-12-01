@@ -21,8 +21,12 @@ runs). I don't want to lose anything in case my system crashes." Applies to this
    and pushes to `main` from here, so `main` is always the current state. Co-authors, and software-type projects with a real
    release flow, may use feature branches; their own gitops note wins for them. Never force-push, rebase over others' commits or
    reset. Pull first, as in "Sync every repo first". If the pull does not fast-forward, stop and tell Dan.
-6. **Dirty trees with other people's or older work:** commit only the files I changed (`git add <paths>`, never `git add -A`),
-   and leave the rest alone.
+6. **When Dan says "push to remote"**, do exactly this: `git add .`, commit all the files, `git push origin main`, so that
+   everything is on GitHub if his system fails (Dan, 2026-12-01). Check what goes out first and hold back, then report, any of
+   these: secret-like files (keys, tokens, `.env` with values), files over 50 MB, personal data of other people (CVs,
+   career plans, names with IDs, private emails), and anything in a repo that is PUBLIC (`gh repo view --json visibility`), unless
+   Dan makes the repo private or says to publish it. Without that phrase, in a dirty tree commit only the files I changed
+   (`git add <paths>`).
 7. **If a push is denied or fails** (permissions, no remote, network), say so in chat at once with the exact message. Do not retry
    by another route to get around it, and do not leave it unmentioned.
 8. **No AI attribution** in commit messages (`writing-style.md`).
