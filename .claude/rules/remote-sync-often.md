@@ -23,11 +23,17 @@ runs). I don't want to lose anything in case my system crashes." Applies to this
    reset. Pull first, as in "Sync every repo first". If the pull does not fast-forward, stop and tell Dan.
 6. **When Dan says "push to remote"**, do exactly this: `git add .`, commit all the files, `git push origin main`, so that
    everything is on GitHub if his system fails (Dan, 2026-12-01). Check what goes out first and hold back, then report, any of
-   these: secret-like files (keys, tokens, `.env` with values), files over 50 MB, personal data of other people (CVs,
-   career plans, names with IDs, private emails), and anything in a repo that is PUBLIC (`gh repo view --json visibility`), unless
-   Dan makes the repo private or says to publish it. Without that phrase, in a dirty tree commit only the files I changed
+   these: secret-like files (keys, tokens, `.env` with values), files over 50 MB, and, in a repo that is PUBLIC (`gh repo view
+   --json visibility`), personal data of other people (CVs, career plans, names with IDs, private emails) and anything not meant
+   for publication, unless Dan says to publish it. A PRIVATE repo keeps personal data (rule 10). Without that phrase, in a dirty tree commit only the files I changed
    (`git add <paths>`).
 7. **If a push is denied or fails** (permissions, no remote, network), say so in chat at once with the exact message. Do not retry
    by another route to get around it, and do not leave it unmentioned.
 8. **No AI attribution** in commit messages (`writing-style.md`).
 9. **At the end of every turn that changed files**, run `git status` and `git log @{u}..` and report anything not on the remote.
+
+10. **Private repos keep everything (Dan, 2026-12-03).** "The private repo is meant to have everything so if my system breaks, I
+   have a backup." project-veritas and the companion paper and experiment repos are private and hold everything: email trails
+   with addresses, collaborators' details, attachments, drafts. Nothing is held back from them for privacy; only secrets and
+   restricted data (NADARA, company data) stay out, as in rule 3. Public versions are separate repos (the `ipmlab-ugr` release
+   copies of papers, and public tools such as veritas-aidb or creator-flow) and are prepared on their own.
