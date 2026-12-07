@@ -739,3 +739,23 @@ Reviews are in `project-veritas/docs/research/Work-in-progress/reviews/`. Nothin
 5. **MCP exposure.** FastMCP is the quickest way to expose the processor's functions as MCP tools if a client needs them (`product-review-fastmcp-prefect-dec2026.md` §9).
 
 Novelty: not applicable. Not read: non-borrow sections.
+
+## Update, 2026-12-07 (Dec-7 batch, 55 links)
+
+1. **Input conversion: the most concrete gain in this batch.** Granite Docling V2 (2B) turns scanned or PDF inputs into a `DoclingDocument` whose headings, lists and tables map cleanly onto Word and PowerPoint structures. The 500M model is the light option for users without a large GPU (`product-review-granite-docling-v2-2b-dec2026.md` §9, `product-review-granite-docling-v2-500m-dec2026.md` §9).
+2. **Typed fields before filling a template.** Clairic and GLiFormer extract typed fields from source documents. Their `object` and `list` types match table rows (`product-review-clairic-typed-field-extraction-model-dec2026.md` §9, `product-review-gliformer-schema-conditioned-encoder-dec2026.md` §9).
+3. **Template description for agents.** A DESIGN.md describing a template's tokens (fonts, colours, spacing), read by the agent before it fills the template, beside the template file itself (`product-review-awesome-design-md-dec2026.md` §9).
+4. **Front end.** `/grill-me` and `/to-spec` turn a user's request into a content spec before generation (`product-review-aihero-mattpocock-skills-dec2026.md` §9).
+5. **Pipeline steps.**
+   - Export draw.io diagrams to PNG or SVG for insertion into PPTX and DOCX (`product-review-drawio-design-skill-dec2026.md` §9).
+   - Retrieve slides by page image when building decks from an existing slide library (`product-review-granite-embedding-vision-r2-dec2026.md` §9).
+6. **Small modules to port.** A kill switch, a cost ledger and an evaluation gate (`product-review-agentic-system-design-pandey-dec2026.md` §9).
+7. **Competition.** Cindy generates Office files. Check how it builds them when stating where our tool differs, i.e. template fidelity (`product-review-cindy-open-source-agent-app-dec2026.md` §9).
+8. **Hygiene and development.**
+   - Run the post-quantum audit and the quantum-safe scanner once, since the tool handles user files and tokens (`product-review-factory-migrate-post-quantum-skill-dec2026.md` §9, `product-review-quantum-safe-pqc-migration-skill-dec2026.md` §9).
+   - LikeC4 for architecture docs (`product-review-likec4-architecture-as-code-dec2026.md` §9).
+   - Auryn or graphify for code navigation (`product-review-auryn-falkordb-codegraph-dec2026.md` §9).
+   - Clara and review-canvas only if agents write more of the code; review-canvas has no licence (`product-review-clara-agent-project-board-dec2026.md` §9, `product-review-review-canvas-visual-code-review-dec2026.md` §9).
+   - Prelude for European languages once an instruction-tuned version exists (`product-review-openeurollm-prelude-9b-base-dec2026.md` §9).
+
+Novelty: not applicable (product repository).
