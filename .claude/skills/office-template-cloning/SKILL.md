@@ -37,6 +37,8 @@ placeholders, grouped diagrams, or strict branding, use the recipes below instea
 | Replace body content of a DOCX template while preserving headers/footers/logos, and inject hardened tables | [docx-injection.md](references/docx-injection.md) |
 | Generate XLSX sheets/tables from scratch and reorganize fragmented data into logical sheets | [xlsx-generation.md](references/xlsx-generation.md) |
 | Analyze an unfamiliar template and decide which slide/section/sheet + recipe fits a piece of content | [layout-manifest.md](references/layout-manifest.md) |
+| Any generated DOCX: real Heading styles, real lists, native bordered tables, checked before any visual check | [docx-injection.md](references/docx-injection.md) "Structure first" |
+| Which slide layout a piece of content belongs on, titles, capacity, variety, final deck review | `.claude/rules/slide-authoring.md` and the `office-template-fill` skill |
 
 ## The 3-Layer Text Replacement Strategy (PPTX & DOCX)
 

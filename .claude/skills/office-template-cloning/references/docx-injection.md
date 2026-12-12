@@ -1,5 +1,36 @@
 # DOCX: Template Body Replacement (with Hardened Tables)
 
+## Structure first: mandatory checks (added 2026-09-30, brought here 2026-12-12)
+
+A filled DOCX that uses only `Normal` paragraphs is broken, however good the words are. A
+real course-summary eBook shipped with fake headings (big text), chapter titles fused to
+their body by a line break, typed `1.` and `•` bullets, and a markdown pipe table left as
+text, and the author rejected it on sight. The old "copy run text and cell text" recipe
+caused it, because it throws away paragraph style, `numPr` and table XML. Before any visual
+check:
+
+1. Headings are `Heading 1/2/3` styles with `outlineLvl`, with no level skips, so they show
+   in the navigation pane and any table of contents. Where a template fakes its section
+   titles with big `Normal` runs, recreate that look *as* a Heading style; never copy the run.
+2. A heading is its own paragraph, never `title\nbody` or a title and body split by `<w:br/>`.
+3. Lists carry `numPr`, and the package has a `numbering.xml`. Many branded templates ship
+   without one, so borrow pandoc's; otherwise the markers render blank. Never type markers.
+4. Tables are native `<w:tbl>`, full width (`tblW` pct 5000), fixed layout, bordered on all
+   edges, with a shaded bold header row, and every column wide enough that no word or short
+   cell (`20 min`) breaks mid-token. Widths proportional to text length alone squeezed
+   "Section" into `Secti/on`.
+5. No markdown tokens anywhere, table cells included (`** __ ## \``, pipe and separator rows).
+6. Copy paragraphs and tables as whole elements (`deepcopy(child)`). Re-creating them with
+   `add_paragraph()`/`add_run()` or "copy cell text" silently drops styles, lists and table
+   XML. Best path: author the markdown with real structure, convert with pandoc against a
+   patched reference doc, then graft the template's banner, title and rule on top.
+7. Check all of the above on the file *after* any LibreOffice resave or PDF export, because
+   that is the file that ships. A script check is the dependable way; this package does not
+   ship one yet (see `.claude/tasks.md`), so until it does, inspect `document.xml` for
+   `pStyle`, `numPr` and `w:tbl`.
+8. Then render and look (Verification Checklist below). The structure check proves structure;
+   only a render proves layout.
+
 ## Working Method
 
 Load the branded template, clear its body content (while preserving logos/decorative
@@ -14,8 +45,10 @@ original document order**, so tables stay inline rather than collapsing to the b
 3. `source = Document('source-clean.docx')`
 4. **Iterate `source.element.body` children in order**, copying each paragraph/table as
    you encounter it (not all paragraphs then all tables)
-5. Copy paragraphs: new paragraph + copy every run with its font properties
-6. Copy tables: matching dimensions, copy cell text, then **harden** (see below)
+5. Copy paragraphs as whole elements (`deepcopy`), which keeps `pStyle`/`numPr`. Rebuilding a
+   paragraph run by run loses Heading styles and list membership.
+6. Copy tables as whole `<w:tbl>` elements, then **harden** (see below). Never rebuild a
+   table from cell text.
 7. Sanitize markdown artifacts from every run
 8. Save
 
@@ -59,7 +92,7 @@ for child in list(body):
 This preserves logos, decorative lines, headers/footers, and section properties, while
 clearing placeholder text paragraphs and tables (which get replaced by source content).
 
-### Run & Paragraph Format Copy
+### Run & Paragraph Format Copy (fallback only, when the source is not a DOCX; set `new_para.style` to the source Heading/List style too)
 
 ```python
 for src_run in src_para.runs:
