@@ -316,6 +316,7 @@ class ContentPlanner:
                     "items": {},
                     "diagram_path": "",
                     "image_path": "",
+                    "big_statement": "",
                 }
                 in_bullets = False
                 continue
@@ -358,6 +359,15 @@ class ContentPlanner:
             m = re.match(r'^- image: "(.+?)"$', line)
             if m:
                 current["image_path"] = m.group(1)
+                in_bullets = False
+                continue
+
+            # Pull-quote statement: - big_statement: "One sentence that lands."
+            # (rendered large, bold, centred and bullet-free by set_big_statement()
+            # in place of a lone small bullet on a Single Point slide)
+            m = re.match(r'^- big_statement: "(.+)"$', line)
+            if m:
+                current["big_statement"] = m.group(1)
                 in_bullets = False
                 continue
 
@@ -471,4 +481,5 @@ def _dict_to_slide_def(data: dict) -> SlideDefinition:
         items=data["items"],
         diagram_path=data.get("diagram_path", ""),
         image_path=data.get("image_path", ""),
+        big_statement=data.get("big_statement", ""),
     )

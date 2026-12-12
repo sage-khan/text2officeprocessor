@@ -423,9 +423,27 @@ The primary PPTX workflow uses a structured markdown file that maps content expl
 | `- card_N_body: "..."` | Key Highlights card body |
 | `- item_N_title: "..."` | Features/Benefits item title |
 | `- item_0N_title: "..."` | Excellence Grid item title |
+| `- diagram: "path.drawio"` | Diagram (draw.io, PNG or JPG) centred on the slide |
+| `- image: "path.jpg"` | Photo or illustration cropped into the template's own image slot |
+| `- big_statement: "..."` | One sentence rendered large, bold, centred and without a bullet, in place of a lone small bullet. Needs a body placeholder with several empty paragraph slots; on a template without one (the bundled generic bank included) the engine logs a warning and leaves the slide as it was |
 | `---` | Slide separator (resets bullet mode) |
 
 The `template_index` corresponds to the zero-based position of the slide in the template file's slide bank. Use `text2officeprocessor analyze` to discover which index maps to which slide layout.
+
+### Authoring a deck that reads well
+
+The engine keeps the template's look intact, but it cannot tell whether a slide is the right kind of slide. These habits, learned from building and reviewing several full course decks, decide that.
+
+1. **Plan the content before picking the layout.** List what the slide has to say, decide its shape (a flat list, a comparison, a set of three to six named items, a sequence of steps, a single claim, a metric, a table), and only then choose the `template_index` that fits that shape. Starting from the familiar bullet slide and pouring content into it gives thin slides and a monotonous deck.
+2. **Bullet slides are the last choice.** A comparison or a sequence is a diagram. Three to six named items with a short explanation each belong on a grid (Key Pointers, Key Highlights, Features, Benefits, Excellence Grid). A single claim is a Callout, a short figure with a caption is a Stats slide, and tabular data is flattened onto a grid or comparison slide.
+3. **Multi Point holds four to eight one-line bullets, or three to six two-line bullets.** Below that, densify from the source, add a diagram, or move the point to a Callout, Stats or `big_statement` slide; above it, split the slide or use a grid. Never pad every slide to the same count.
+4. **Titles are one to five words.** Name the subject instead of narrating it. No "X: the Y of Z" titles, no ", Defined", nothing like "the main point of this section". Label slides carry the bare label (Recap, Summary, Introduction).
+5. **Bullet and card text is a short, complete statement**, not a narration sentence with its connecting words removed. Keep card body text close to the length of the template's own example text, because card boxes do not grow.
+6. **Vary the layout.** The same `template_index` never appears more than twice in a row, and across a whole deck no two or three layouts should make up more than about half the slides. When two layouts fit equally well, take the one used less so far.
+7. **A grid with fewer items than slots is fine.** Give it the items the content has; unfilled slots are removed rather than left showing placeholder text.
+8. **A slide with a diagram is a diagram slide.** Do not give it bullets as well. The engine does not yet clear the bullet area when a diagram is placed, so both would render on top of each other.
+9. **Diagrams carry no title of their own**, use light strokes and text on a dark template and dark ones on a light template, and stay readable after being scaled onto the slide (body text of at least 14 pt on the rendered slide).
+10. **Look at every slide before calling the deck done.** Render to PDF and PNG as in [Output Verification](#output-verification), open the full-size slide images rather than a thumbnail montage, and check at least one renderer besides PowerPoint, since some defects (empty bullet glyphs, for example) only show in other viewers.
 
 ---
 
