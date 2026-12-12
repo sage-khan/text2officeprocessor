@@ -36,4 +36,4 @@ runs). I don't want to lose anything in case my system crashes." Applies to this
    have a backup." project-veritas and the companion paper and experiment repos are private and hold everything: email trails
    with addresses, collaborators' details, attachments, drafts. Nothing is held back from them for privacy; only secrets and
    restricted data (NADARA, company data) stay out, as in rule 3. Public versions are separate repos (the `ipmlab-ugr` release
-   copies of papers, and public tools such as veritas-aidb or creator-flow) and are prepared on their own.
+   copies of papers, and public tools such as veritas-aidb or FaroCast/farocast) and are prepared on their own.
