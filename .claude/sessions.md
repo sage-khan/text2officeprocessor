@@ -6,6 +6,32 @@ don't need re-litigating in a future session.
 
 ---
 
+## 2026-12-12, Dan's presentation rules and skills brought in
+
+**Asked:** bring everything Dan added about making presentations, in the skills and rules of
+his other repos, into this repo.
+
+**Done:**
+- New `.claude/rules/slide-authoring.md` (path-scoped), holding the slide-authoring rules dated
+  2026-08-09 to 2026-10-31 that this repo did not yet have (content shape before layout,
+  the bundled bank's inventory, Multi Point capacity, under-filled slides, deck-wide variety,
+  grids and cards, diagrams and images, one-to-five-word titles, source and slides as one
+  unit, rules enforced by checks, final review), written generically.
+- New `.claude/skills/office-template-fill/SKILL.md`, the runnable cookbook, rewritten around
+  this package's CLI instead of separate scripts.
+- `office-template-cloning` skill now has the "Structure first" DOCX checks (2026-09-30) and
+  whole-element copying, in step with the newer copies elsewhere.
+- `presentation-visuals.md` no longer names private repos or datasets in this public copy.
+- Code change: `- big_statement:` is now parsed from slides markdown (it reached the engine only
+  from code). Test added; 276 tests pass. `docs/guide.md` gained the missing parsing rows and
+  an "Authoring a deck that reads well" section.
+- Bigger gaps listed in `.claude/tasks.md` instead of built.
+
+**Open:** the `.claude/tasks.md` items. `CLAUDE.md` and most rule files are still untracked
+(the 2026-12-04 TODO), so the new task-table rows in `CLAUDE.md` exist only locally.
+
+---
+
 ## 2026-08-20 — 0.5.2 shipped: layout manifests, apply_items fix, doc migration, and a real content-fitter bug found in verification
 
 Dan approved the full `docs/internal/plan.md` scope inline, including the layout-manifest
