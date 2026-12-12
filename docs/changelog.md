@@ -4,6 +4,28 @@ All changes are recorded here with timestamps. Append-only.
 
 ---
 
+## [Unreleased] — 2026-12-12
+
+### Fixed — `big_statement` is now readable from slides markdown
+
+`SlideDefinition.big_statement` and `set_big_statement()` arrived in 0.5.0, but
+`ContentPlanner.parse_slides_markdown()` never read a `- big_statement: "..."` line, so the
+pull-quote treatment could only be reached from code. The parser now fills the field, and
+`_dict_to_slide_def()` passes it through. New test:
+`test_parse_slides_markdown_reads_big_statement`. Known limit, unchanged: `set_big_statement()`
+only recognises a body placeholder with several empty paragraph slots, which the bundled
+`generic-slides.pptx` Single Point slide does not have; there the engine logs a warning.
+
+### Documentation — deck authoring guidance
+
+`docs/guide.md` gained the missing `diagram:`, `image:` and `big_statement:` rows in the slides
+markdown parsing table, and a short "Authoring a deck that reads well" section (layout chosen
+from the content's shape, Multi Point capacity, one-to-five-word titles, layout variety, grids
+with fewer items, diagrams, rendering and looking). The matching contributor rules live in
+`.claude/rules/slide-authoring.md` and `.claude/skills/office-template-fill/`.
+
+---
+
 ## [0.5.3] — 2026-08-21
 
 ### Added — Unified job config (`--config job.yaml`)

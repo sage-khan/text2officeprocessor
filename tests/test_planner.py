@@ -99,3 +99,29 @@ def test_spreadsheet_plan_from_markdown(tmp_path):
     sheet = data_sheets[0]
     assert "Product" in sheet.columns
     assert len(sheet.rows) == 2
+
+
+def test_parse_slides_markdown_reads_big_statement(tmp_path):
+    """A `- big_statement: "..."` line must reach SlideDefinition.big_statement,
+    so the engine's set_big_statement() pull-quote treatment is usable from a
+    slides markdown file and not only from code."""
+    md = tmp_path / "slides.md"
+    md.write_text(
+        '## SLIDE 1 — template_index: 2 (Single Point)\n'
+        '- placeholder: "SINGLE POINT SLIDE" → "Ground Truth"\n'
+        '- big_statement: "Bytecode is the only record that cannot drift."\n'
+        '\n'
+        '---\n'
+        '\n'
+        '## SLIDE 2 — template_index: 3 (Multi Point)\n'
+        '- placeholder: "Multi Point Slide" → "Checks"\n'
+        '- bullets:\n'
+        '  - "One"\n'
+        '  - "Two"\n',
+        encoding="utf-8",
+    )
+    plan = ContentPlanner.parse_slides_markdown(md)
+    assert plan.slides[0].big_statement == "Bytecode is the only record that cannot drift."
+    assert plan.slides[0].bullets == []
+    assert plan.slides[1].big_statement == ""
+    assert plan.slides[1].bullets == ["One", "Two"]
