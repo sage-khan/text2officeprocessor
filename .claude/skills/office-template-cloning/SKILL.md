@@ -1,7 +1,7 @@
 ---
 name: office-template-cloning
 description: "Use this skill whenever the task is to take an EXISTING branded PPTX, DOCX, or XLSX template (with a fixed background, theme, fonts, logos, picture slots, complex diagrams, or section/sheet structure) and inject new content into it from markdown or structured data WITHOUT breaking its design — i.e. the result must look like it was made from the same template, not rebuilt from scratch. Trigger on phrases like \"use this template,\" \"keep the branding/theme/layout,\" \"don't break the slides/formatting,\" \"clone this slide,\" \"fill in the placeholders,\" \"inject images into the template,\" \"preserve the header/footer/logo,\" or any md-to-pptx/md-to-docx/md-to-xlsx generation against a corporate deck or document template. Also use it when deciding HOW to analyze an unfamiliar template before generating against it (which slide/section/sheet to use for which content, whether a slot can hold an image or table, and how to inject into it safely) — i.e. building or consuming a template layout manifest. Prefer this skill over generic unpack/edit/pack approaches when the template has complex backgrounds, grouped diagrams, or picture placeholders, since naive rebuilding (add_slide, deepcopy, Pandoc --reference-doc) is the single most common cause of broken-looking output."
-license: Proprietary — internal use
+license: MIT (same as this repository)
 ---
 
 # Office Template Cloning (PPTX / DOCX / XLSX)

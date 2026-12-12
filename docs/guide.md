@@ -70,7 +70,7 @@ Then from anywhere:
 
 ```bash
 text2officeprocessor convert --slides-md section-02-slides.md \
-  --template ec-council-sections.pptx \
+  --template my-company-sections.pptx \
   --output section-02.pptx --type pptx
 
 text2officeprocessor analyze my-template.pptx
